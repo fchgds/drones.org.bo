@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Logos y enlaces tomados de la página de inicio del WordPress original (Divi).
+const aliados = [
+  { nombre: 'Bolivia Flying Labs', img: 'bolivia-fl_blue.webp', w: 600, h: 280, url: 'https://flyinglabs.org/bolivia/' },
+  { nombre: 'Fundación FTE', img: 'logo-fte-colores.webp', w: 583, h: 600, url: 'https://fte.org.bo' },
+  { nombre: 'Drone Lab Bolivia', img: 'drone-lab-bolivia-logo-borde-1a1.webp', w: 600, h: 600, url: 'https://dronelab.bolivia.bo' },
+  { nombre: 'Expodron', img: 'expodron.webp', w: 530, h: 213 },
+  { nombre: 'Geolabs', img: 'geolabs.webp', w: 152, h: 73, url: 'https://geolabs.cloud/' },
+  { nombre: 'Drontec', img: 'drontec.webp', w: 600, h: 142, url: 'https://drontec.bo/' },
+  { nombre: 'Monitoreo R2', img: 'monitoreor2.webp', w: 248, h: 121, url: 'https://www.mr2.com.bo/' },
+  { nombre: 'Mertind', img: 'mertind.webp', w: 239, h: 159, url: 'https://mertind.com/' },
+  { nombre: 'DJI Bolivia (Aeropix)', img: 'djibolivia.webp', w: 600, h: 600, url: 'https://www.aeropixbo.com/' },
+];
+---
+<BaseLayout
+  title="Drones en Bolivia | Página sobre drones en Bolivia"
+  description="Drones en Bolivia: punto de encuentro de organizaciones, empresas y laboratorios que trabajan con drones en Bolivia."
+>
+  <main class="flex-1">
+    <header class="mx-auto max-w-6xl px-6 py-10 grid items-center gap-8 md:grid-cols-[1fr_3fr]">
+      <img
+        src="/images/logos/dronesorgbo-logo.webp"
+        alt="Logo de drones.org.bo"
+        width="600" height="600"
+        class="mx-auto w-40 md:w-full max-w-64 h-auto"
+      />
+      <h1 class="text-center font-extrabold leading-none text-5xl sm:text-7xl lg:text-[100px]">
+        Drones en Bolivia
+      </h1>
+    </header>
+
+    <section aria-label="Organizaciones aliadas" class="mx-auto max-w-6xl px-6 pb-16">
+      <ul class="flex flex-wrap justify-center items-center gap-x-10 gap-y-12">
+        {aliados.map((a) => {
+          const img = (
+            <img
+              src={`/images/logos/${a.img}`}
+              alt={a.nombre}
+              width={a.w} height={a.h}
+              loading="lazy" decoding="async"
+              class="max-h-40 w-auto max-w-full h-auto object-contain"
+            />
+          );
+          return (
+            <li class="flex items-center justify-center w-[calc(50%-1.25rem)] md:w-[calc(25%-1.875rem)] min-h-32">
+              {a.url ? (
+                <a href={a.url} target="_blank" rel="noopener" title={a.nombre}
+                   class="block transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-accent">
+                  {img}
+                </a>
+              ) : img}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-muted">
+    © {new Date().getFullYear()} drones.org.bo
+  </footer>
+</BaseLayout>

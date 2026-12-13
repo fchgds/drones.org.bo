@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans";
+
+@theme {
+  --font-sans: "Open Sans Variable", system-ui, sans-serif;
+  --color-ink: #333333;
+  --color-muted: #666666;
+  --color-accent: #2ea3f2;
+}
+
+html {
+  color: var(--color-ink);
+  background: #fff;
+}
