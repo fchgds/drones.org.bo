@@ -18,4 +18,13 @@ Versión estática de [drones.org.bo](https://drones.org.bo), migrada desde Word
 
 ## Despliegue
 
-`.github/workflows/deploy.yml` publica en GitHub Pages en cada push a `main`.
+El sitio se sirve como archivos estáticos desde el hosting cPanel (`/home/drones/public_html`).
+Para publicar cambios:
+
+```bash
+pnpm build
+scp -r dist/. drones@cpanel.drones.org.bo:public_html/
+```
+
+`dist/` incluye un `.htaccess` (desde `public/.htaccess`). No borres `.well-known/` ni `cgi-bin/` del servidor.
+El WordPress anterior quedó respaldado fuera de la web, en `~/wordpress-retirado-20261213/` y `~/backup-wordpress-drones-20261213/`.
